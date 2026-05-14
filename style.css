@@ -1,0 +1,403 @@
+/* ================= GLOBAL ================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+  background: linear-gradient(-45deg, #0f0f1a, #1a001f, #2d0b36, #140014);
+  background-size: 400% 400%;
+  animation: bgMove 15s ease infinite;
+  color: white;
+  cursor: none;
+}
+
+@keyframes bgMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ================= CUSTOM CURSOR ================= */
+
+.cursor {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ff66c4;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  box-shadow: 0 0 20px #ff66c4;
+}
+
+/* ================= LOADER ================= */
+
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+
+.heart-loader {
+  width: 80px;
+  height: 80px;
+  background: red;
+  transform: rotate(45deg);
+  animation: heartbeat 1s infinite;
+  position: relative;
+}
+
+.heart-loader::before,
+.heart-loader::after {
+  content: "";
+  width: 80px;
+  height: 80px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart-loader::before {
+  top: -40px;
+}
+
+.heart-loader::after {
+  left: -40px;
+}
+
+@keyframes heartbeat {
+  0% {
+    transform: rotate(45deg) scale(1);
+  }
+  50% {
+    transform: rotate(45deg) scale(1.2);
+  }
+  100% {
+    transform: rotate(45deg) scale(1);
+  }
+}
+
+/* ================= GLASS ================= */
+
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 30px rgba(255, 0, 128, 0.2);
+}
+
+.glass-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 30px;
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.glass-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px hotpink;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.hero-content {
+  z-index: 2;
+}
+
+.title {
+  font-size: 7rem;
+  font-family: "Great Vibes", cursive;
+  color: #ff9bd2;
+  text-shadow: 0 0 30px #ff4da6;
+}
+
+.subtitle {
+  margin-top: 10px;
+  font-size: 2rem;
+}
+
+#typing {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  max-width: 700px;
+}
+
+/* ================= BUTTON ================= */
+
+.love-btn {
+  margin-top: 30px;
+  padding: 15px 35px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(45deg, #ff0080, #ff4da6);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 0 25px #ff0080;
+}
+
+.love-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+}
+
+/* ================= SECTIONS ================= */
+
+.section {
+  padding: 100px 10%;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 3rem;
+  margin-bottom: 50px;
+  color: #ffb3da;
+}
+
+/* ================= LOVE GRID ================= */
+
+.love-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.love-card {
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  transition: 0.5s;
+}
+
+.love-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px rgba(255, 0, 128, 0.4);
+}
+
+/* ================= TIMELINE ================= */
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.timeline-item {
+  padding: 25px;
+  border-radius: 20px;
+}
+
+/* ================= QUOTES ================= */
+
+.quote-box {
+  max-width: 700px;
+  margin: auto;
+  font-size: 1.5rem;
+  line-height: 1.8;
+}
+
+/* ================= COUNTER ================= */
+
+.counter {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  padding: 40px;
+  border-radius: 20px;
+  flex-wrap: wrap;
+}
+
+.counter span {
+  font-size: 4rem;
+  color: #ff80bf;
+}
+
+/* ================= GALLERY ================= */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: 20px;
+  background: #111;
+  aspect-ratio: 4 / 3;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: 0.5s;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+/* ================= LETTER ================= */
+
+.letter {
+  max-width: 800px;
+  margin: auto;
+  line-height: 2;
+  font-size: 1.2rem;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+  padding: 40px;
+  text-align: center;
+}
+
+.heartbeat {
+  width: 30px;
+  height: 30px;
+  background: red;
+  margin: 20px auto;
+  transform: rotate(45deg);
+  animation: heartbeat 1s infinite;
+}
+
+.heartbeat::before,
+.heartbeat::after {
+  content: "";
+  width: 30px;
+  height: 30px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heartbeat::before {
+  top: -15px;
+}
+
+.heartbeat::after {
+  left: -15px;
+}
+
+/* ================= POPUP ================= */
+
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.popup-content {
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 500px;
+  text-align: center;
+  position: relative;
+}
+
+#closePopup {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* ================= FLOATING HEARTS ================= */
+
+.heart {
+  position: fixed;
+  color: #ff4da6;
+  font-size: 20px;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-600px) scale(2);
+    opacity: 0;
+  }
+}
+
+/* ================= REVEAL ================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 1s;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 4rem;
+  }
+
+  .subtitle {
+    font-size: 1.4rem;
+  }
+
+  .section h2 {
+    font-size: 2rem;
+  }
+
+  .counter {
+    gap: 20px;
+  }
+}
