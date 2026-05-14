@@ -258,7 +258,7 @@ body {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 24px;
 }
 
@@ -316,22 +316,6 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   letter-spacing: 0.01em;
-}
-
-@media (max-width: 900px) {
-  .gallery-item,
-  .gallery-item.featured {
-    grid-column: span 12;
-  }
-}
-
-@media (max-width: 640px) {
-  .gallery-item {
-    min-height: 210px;
-  }
-  .section {
-    padding: 70px 6%;
-  }
 }
 
 /* ================= LETTER ================= */
@@ -441,19 +425,319 @@ footer {
 /* ================= MOBILE ================= */
 
 @media (max-width: 768px) {
+  /* HERO SECTION */
+  .hero {
+    min-height: auto;
+    padding: 60px 20px;
+  }
+
   .title {
-    font-size: 4rem;
+    font-size: 3.5rem;
+    margin-bottom: 10px;
   }
 
   .subtitle {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+  }
+
+  #typing {
+    font-size: 1rem;
+    max-width: 90vw;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 60px 5%;
   }
 
   .section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+  }
+
+  /* LOVE CARDS */
+  .love-grid {
+    gap: 20px;
+  }
+
+  .love-card {
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .love-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .love-card p {
+    font-size: 0.95rem;
+  }
+
+  /* COUNTER */
+  .counter {
+    gap: 15px;
+    padding: 30px 15px;
+    border-radius: 15px;
+  }
+
+  .counter span {
+    font-size: 2.5rem;
+  }
+
+  /* GALLERY */
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .gallery-item {
+    min-height: 200px;
+    border-radius: 15px;
+  }
+
+  .gallery-caption {
+    font-size: 0.85rem;
+  }
+
+  /* BUTTONS */
+  .love-btn {
+    padding: 12px 25px;
+    font-size: 0.95rem;
+    margin-top: 20px;
+  }
+
+  .glass-btn {
+    padding: 10px 15px;
+    font-size: 0.85rem;
+    top: 15px;
+    right: 15px;
+  }
+
+  /* POPUP */
+  .popup-content {
+    padding: 30px 20px;
+    max-width: 90vw;
+    border-radius: 15px;
+  }
+
+  .popup-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .popup-content p {
+    font-size: 0.95rem;
+  }
+
+  #closePopup {
+    font-size: 1.5rem;
+    right: 15px;
+    top: 15px;
+  }
+
+  /* LETTER */
+  .letter {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 30px 15px;
+  }
+
+  .heartbeat {
+    width: 20px;
+    height: 20px;
+    margin: 15px auto;
+  }
+
+  .heartbeat::before,
+  .heartbeat::after {
+    width: 20px;
+    height: 20px;
+  }
+
+  .heartbeat::before {
+    top: -10px;
+  }
+
+  .heartbeat::after {
+    left: -10px;
+  }
+
+  /* TIMELINE */
+  .timeline-item {
+    padding: 20px 15px;
+    border-radius: 15px;
+  }
+
+  .quote-box {
+    max-width: 90vw;
+    font-size: 1.1rem;
+  }
+}
+
+/* ================= EXTRA SMALL DEVICES ================= */
+
+@media (max-width: 480px) {
+  /* HERO SECTION */
+  .hero {
+    padding: 40px 15px;
+  }
+
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  #typing {
+    font-size: 0.9rem;
+    margin-top: 10px;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 40px 4%;
+  }
+
+  .section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  /* LOVE CARDS */
+  .love-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .love-card {
+    padding: 15px;
+  }
+
+  .love-card h3 {
+    font-size: 1rem;
+  }
+
+  .love-card p {
+    font-size: 0.9rem;
+  }
+
+  /* COUNTER */
+  .counter {
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 10px;
+  }
+
+  .counter span {
     font-size: 2rem;
   }
 
-  .counter {
-    gap: 20px;
+  /* GALLERY */
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .gallery-item {
+    min-height: 250px;
+    border-radius: 12px;
+  }
+
+  .gallery-caption {
+    font-size: 0.8rem;
+    padding: 15px;
+  }
+
+  /* BUTTONS */
+  .love-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    width: 90%;
+    max-width: 300px;
+  }
+
+  .glass-btn {
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    top: 10px;
+    right: 10px;
+  }
+
+  /* POPUP */
+  .popup-content {
+    padding: 25px 15px;
+    max-width: 95vw;
+    border-radius: 12px;
+  }
+
+  .popup-content h2 {
+    font-size: 1.3rem;
+  }
+
+  .popup-content p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  #closePopup {
+    font-size: 1.3rem;
+  }
+
+  /* LETTER */
+  .letter {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .quote-box {
+    font-size: 1rem;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 20px 10px;
+    font-size: 0.9rem;
+  }
+
+  /* TIMELINE */
+  .timeline-item {
+    padding: 15px 10px;
+  }
+
+  /* CUSTOM CURSOR - Hide on mobile */
+  .cursor {
+    display: none;
+  }
+}
+
+/* ================= LANDSCAPE MODE ================= */
+
+@media (max-width: 768px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding: 40px 20px;
+  }
+
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .section {
+    padding: 50px 5%;
+  }
+
+  .section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
   }
 }
